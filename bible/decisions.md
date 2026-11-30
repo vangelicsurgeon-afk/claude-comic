@@ -57,3 +57,8 @@
 - **0018 mirrors 0007 on purpose** (same opening line, same tube, same folder), so Pip's steady flame is the story.
 - **Pip's drawer holds Case 4790.** The open drawer is `props.desk(w, drawer_open=True, in_drawer=...)`.
 - **p4 dropped the night window** to avoid a tangent with Margo's head. The window is a running gag, not a rule for every panel.
+
+## 0019 (2026-11-30)
+- **Inside the 5th floor is shown** (beat 7), but only one room: warm cream walls, pale floor, a huge late-afternoon window, empty desks. Its people stay unseen; only Fen appears. Different times on different floors are never explained.
+- **Fen's drizzle + 5th-floor sun = a rainbow** (`props.rainbow`, fade=True for a paler arc). Medium's flagship initiative depends on Fen being stressed. Fen says their mood aloud once, as the punchline; the gauge stays unspoken otherwise.
+- **Margo sits out an episode** for the first time, so the strip can be plain funny and outward.

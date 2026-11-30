@@ -20,3 +20,4 @@ height off the floor. They.
 
 ## Appearances
 - **0017 Light Mist:** first on-page. Locked out on the stairwell side of the 5th-floor door, and too proud to say so ("auditing the stairwell door", "Locked in. To the outside."). Gave the requester as "Anonymous". Pip stamped it, and a doorstop that happened to be there got Fen home. Corporate sign-off "Great outcome. Let's circle back.", then, quietly, "...What luck." Tie tell used twice. Drizzle stopped once Fen was home.
+- **0019 Golden Hour:** gave Pip the tour of an empty 5th floor ("Offsite. Strategically."). Tagged the doorstop "DO NOT MOVE. -F." Medium's one initiative is a rainbow, "in progress" forever ("Define 'long.'"); Fen's own drizzle in the afternoon sun makes it, and cheering up ends it. Fen said their mood aloud for the first and only time: "Oh no. I'm cheering up." Waves with pose `wave` + `proud`; p4 used `polite` with drizzle forced to 2 for "smiling but still raining".

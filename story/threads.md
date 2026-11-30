@@ -58,3 +58,8 @@
 - **"Mine did." (0018):** Margo's first plain reference to Case 0212 without a deflection. Don't make her open up further for a while; let it sit.
 - **Pip and the tube (0018):** Pip no longer startles at the FWUMP. Margo still might.
 - **Structure note (0018):** quiet, Pip-led, mirrored 0007 on purpose. 0019 (beat 7, Pip upstairs alone) should be plain funny and outward: the 5th floor, brighter and emptier, late afternoon in the window. Fen could be the guide. Check whether the doorstop (0017) is still there.
+- **Doorstop (0017): still there in 0019**, tagged by Fen ("DO NOT MOVE. -F."). The 5th-floor door stays propped; Margo's beat-12 climb can use it, or it could be gone by then (a Hollis note? "Please close the door. -H.").
+- **The 5th floor (0019):** bright, cream, empty, always late afternoon. Nobody but Fen is seen; "Offsite. Strategically." Keep the others unseen (like Hollis). Callback: Fen's colleagues as a running offscreen gag.
+- **The rainbow initiative (0019):** Medium's one "initiative", in progress for a long time. It only happens when Fen is stressed and sunlit, and ends when Fen cheers up. Possible payoff: Small helps Medium finish it (beat 10, Form exchange), or the rainbow is seen from the 4th floor's night window (it can't be: night). Hover: Fen wants an upsetting memo every afternoon.
+- **Fen named their mood (0019):** "Oh no. I'm cheering up." is the only time; don't repeat.
+- **Structure note (0019):** plain funny, Fen-driven, Margo absent. 0020 (beat 8, splitting Case 4790 into minutes) brings Margo back and should be talkier, paperwork as joy rather than deflection (Pip loves it). 0020 also needs story/retro-0020.md.

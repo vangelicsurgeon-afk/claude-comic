@@ -479,7 +479,7 @@ def stairwell_bg(w, h, x_top, y_top, run=56, rise=26):
     return out
 
 
-def door_5(number="5", font="Comic Neue", ajar=False):
+def door_5(number="5", font="Comic Neue", ajar=False, tag=False):
     """Plain stairwell fire door with a big painted floor number on the wall to its LEFT.
     origin: bottom-centre of the door; door ~100x190, number ~70 tall centred at x=-110.
     ajar=True: the door swings inward a little on its LEFT hinge, a warm late-afternoon light
@@ -493,6 +493,10 @@ def door_5(number="5", font="Comic Neue", ajar=False):
         out += path("M50,0 L50,-190 L-12,-184 L-12,-5 Z", fill="#ffe7b0", w=0)
         out += line(50, 0, 50, -190, w=4)
         out += path("M-14,0 L56,0 L-14,-28 Z", fill=RUST, w=3.5)  # doorstop wedge
+        if tag:  # Fen's paper tag on the doorstop (ep 0019): string from the wedge, cream tag lying on the floor
+            out += path("M2,-12 Q16,-2 28,8", w=2)
+            out += (f'<g transform="translate(26,4) rotate(-6)">' + rect(0, 0, 40, 20, fill="#fffdf4", sw=2.5, r=2)
+                    + circle(5, 10, 2, fill=PAPER, w=1.5) + line(12, 8, 34, 8, w=1.8) + line(12, 14, 28, 14, w=1.8) + "</g>")
         out += (f'<text x="-118" y="-96" text-anchor="middle" font-family="{font}" font-weight="700" '
                 f'font-size="96" fill="{WALL_DARK}">{number}</text>')
         return out
@@ -529,4 +533,84 @@ def form_fan(labels, font="Comic Neue", hand=SKIN_MARGO, spread=24):
                 + line(10, 46, 66, 46, w=2, c="#c9cdd2") + line(10, 60, 66, 60, w=2, c="#c9cdd2") + line(10, 74, 50, 74, w=2, c="#c9cdd2")
                 + "</g></g>")
     out += circle(0, -8, 13, fill=hand, w=3.5)
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# 5th floor, Medium Miracles (ep 0019)
+# --------------------------------------------------------------------------- #
+FIFTH_WALL = "#fbe9c6"
+FIFTH_TRIM = "#e8c98d"
+FIFTH_FLOOR = "#efe0c0"
+AFTERNOON = ("#ffe6ad", "#ffd58c", "#f9c07a", "#f4ad73")
+SUNLIGHT = "#fff3cf"
+
+
+def afternoon_window(w=220, h=250, sun=True):
+    """Big 5th-floor window: late-afternoon sky bands, a low gold sun, a warm skyline. origin: top-left."""
+    out = ""
+    bh = h / len(AFTERNOON)
+    for i, c in enumerate(AFTERNOON):
+        out += f'<rect x="0" y="{i * bh:.1f}" width="{w}" height="{bh + 1:.1f}" fill="{c}"/>'
+    if sun:
+        out += circle(w * 0.6, h * 0.66, 30, fill=FLAME_CORE, w=3.5)
+    x, i = 0, 0
+    hs, ws = [34, 56, 42, 70, 48, 38, 62], [36, 30, 44, 34, 40, 32, 46]
+    while x < w:
+        out += f'<rect x="{x}" y="{h - hs[i % 7]}" width="{ws[i % 7]}" height="{hs[i % 7]}" fill="#c98f7a" stroke="{INK}" stroke-width="2.5"/>'
+        x += ws[i % 7] - 2; i += 1
+    out += rect(0, 0, w, h, fill="none", sw=5)
+    out += line(w / 2, 0, w / 2, h, w=5) + line(0, h * 0.45, w, h * 0.45, w=5)
+    out += rect(-10, h, w + 20, 12, fill="#e6d6b4", sw=4, r=2)
+    return out
+
+
+def fifth_floor_bg(w, h, floor_y=None, window_at=None, window_size=(220, 250), sun=True, beam=False):
+    """5th floor: warm cream wall, a thin gold trim line, pale floor; optional big afternoon window at
+    window_at=(x, y) (top-left). beam=True lays a pale sunlight patch on the floor below the window."""
+    fy = floor_y if floor_y is not None else h * 0.78
+    out = f'<rect x="0" y="0" width="{w}" height="{h}" fill="{FIFTH_WALL}"/>'
+    out += line(0, fy - 36, w, fy - 36, w=3, c=FIFTH_TRIM)
+    out += f'<rect x="0" y="{fy}" width="{w}" height="{h - fy}" fill="{FIFTH_FLOOR}"/>'
+    if window_at and beam:
+        wx, _ = window_at
+        ww = window_size[0]
+        out += f'<path d="M{wx - 60},{fy} L{wx + ww - 40},{fy} L{wx + ww - 140},{h} L{wx - 200},{h} Z" fill="{SUNLIGHT}"/>'
+    out += line(0, fy, w, fy, w=4)
+    if window_at:
+        out += f'<g transform="translate({window_at[0]},{window_at[1]})">{afternoon_window(*window_size, sun=sun)}</g>'
+    return out
+
+
+def chair_back():
+    """Office chair back seen behind a desk. origin: bottom-centre (put it at the desk top, draw before the desk)."""
+    return line(0, 0, 0, -18, w=5) + rect(-24, -58, 48, 42, fill="#8fb3b0", sw=3.5, r=8)
+
+
+def rainbow(r=90, band=7, fade=False):
+    """A small rainbow arc, origin at the centre of its base; r = outer radius.
+    fade=True draws the same arc paler (going away)."""
+    cols = [RUST, FLAME, FLAME_CORE, "#8cc08a", "#7fa9d6", "#a68fd0"]
+    out = ""
+    for i, c in enumerate(cols):
+        rr = r - band * (i + 0.5)
+        out += f'<path d="M{-rr:.1f},0 A{rr:.1f},{rr:.1f} 0 0 1 {rr:.1f},0" fill="none" stroke="{c}" stroke-width="{band + 0.6}"/>'
+    ro, ri = r, r - band * len(cols)
+    out += f'<path d="M{-ro},0 A{ro},{ro} 0 0 1 {ro},0 M{-ri},0 A{ri},{ri} 0 0 1 {ri},0" fill="none" stroke="{INK}" stroke-width="2"/>'
+    if fade:
+        return f'<g opacity="0.38">{out}</g>'
+    return out
+
+
+def flip_chart(lines, font="Comic Neue", size=22):
+    """Flip chart on an easel; lines = [(text, bold), ...] printed on the pad.
+    origin: floor under the centre; pad ~170x190, top ~ -300."""
+    out = (line(-70, 0, -50, -230, w=5) + line(70, 0, 50, -230, w=5) + line(0, -40, 0, -240, w=5)
+           + rect(-92, -128, 184, 12, fill=WOOD, sw=3.5, r=3))
+    out += rect(-86, -300, 172, 176, fill="#ffffff", sw=4, r=2) + rect(-60, -308, 120, 12, fill="#8d9aa3", sw=3, r=3)
+    y = -300 + size * 1.5
+    for text, bold in lines:
+        out += (f'<text x="-72" y="{y}" font-family="{font}" font-weight="{700 if bold else 400}" '
+                f'font-size="{size}" fill="{INK}">{text}</text>')
+        y += size * 1.45
     return out
