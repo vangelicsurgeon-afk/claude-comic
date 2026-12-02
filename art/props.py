@@ -614,3 +614,30 @@ def flip_chart(lines, font="Comic Neue", size=22):
                 f'font-size="{size}" fill="{INK}">{text}</text>')
         y += size * 1.45
     return out
+
+
+def form_tower(n=30, lean=0.6, seed=4):
+    """A tall, slightly wonky stack of forms. Origin bottom-centre; each sheet ~6 high, ~64 wide.
+    lean = average sideways drift per sheet (px); small deterministic wobble on top."""
+    out = ""
+    x = 0.0
+    for i in range(n):
+        wob = ((i * 7 + seed) % 5 - 2) * 0.9
+        x += lean
+        out += rect(-32 + x + wob, -6 * (i + 1), 64, 6, fill="#fff", sw=2.2)
+    return out
+
+
+def minute_form(n=1, font="Comic Neue", size=15):
+    """One held form, ~84x104, with a legible teal 'MINUTE n' header band and a few printed lines.
+    Origin bottom-centre (put the holding hand just below)."""
+    w, h = 84, 104
+    out = rect(-w / 2, -h, w, h, fill="#fff", sw=3, r=1)
+    out += rect(-w / 2, -h, w, 26, fill=WALL_DARK, sw=3, r=1)
+    out += (f'<text x="0" y="{-h + 19}" text-anchor="middle" font-family="{font}" font-weight="bold" '
+            f'font-size="{size}" fill="{PAPER}">MINUTE {n}</text>')
+    for k, y in enumerate((-64, -50, -36)):
+        out += line(-30, y, 30 if k < 2 else 10, y, w=2.5)
+    out += rect(-30, -24, 12, 12, fill="#fff", sw=2.2)
+    out += line(-14, -18, 20, -18, w=2.2)
+    return out

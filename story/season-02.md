@@ -30,8 +30,8 @@ Margo's floor actually notices people. They. BUILT in 2026-11-23's run: characte
 5. [x] (0017 Light Mist) Fen comes downstairs (0016 planted rain seeping under the 5th-floor door; Fen could arrive dripping, by the stairwell door or by tube) (first on-page visitor): drizzling, lost, needs a Small favour stamped and is too proud to say so.
 6. [x] (0018 Fourteen Hundred and Forty) Case 4790 (refused "Exceeds Small" in 0007) comes back by tube, as unclosed cases do (0011 rule).
 7. [x] (0019 Golden Hour) Pip goes upstairs alone (the 0017 doorstop might still be propping the door). The 5th floor: brighter, emptier, its window shows late afternoon (the floors have different times; never explained).
-8. [ ] (NEXT) Margo's idea (seeded in 0018: "only fourteen hundred and forty minutes"): split Case 4790 into many Small miracles, each one stampable. Enormous paperwork. Pip loves it.
-9. [ ] The split case, done: one quiet panel of the requester's ordinary lucky day, made of tiny luck.
+8. [x] (0020 Wrong Requester) Margo's idea (seeded in 0018: "only fourteen hundred and forty minutes"): split Case 4790 into many Small miracles, each one stampable. Enormous paperwork. Pip loves it.
+9. [ ] (NEXT) The split case, done (leave the office; near-wordless; the minutes from 0020 happen): one quiet panel of the requester's ordinary lucky day, made of tiny luck.
 10. [ ] Fen and Margo: a Form exchange (Medium needs Small's sign-off for once). Respect, in triplicate.
 11. [ ] Pip fills in a Form 9 (Request for Recess) for Margo, pink copy kept by Pip.
 12. [ ] Margo climbs one flight of stairs. We see the door open, not what's behind it.
