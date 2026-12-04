@@ -3,7 +3,7 @@ import pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "tools"))
 from comic import Strip
-from art.characters import margo, pip, fen
+from art.characters import margo, pip, fen, dad
 from art.palette import PAPER, INK
 
 OUT = ROOT / "art" / "model-sheets"
@@ -43,3 +43,6 @@ sheet("pip", pip, ["stand", "point", "wave", "hold", "arms_up", "slump"],
 sheet("fen", fen, ["stand", "point", "wave", "hold", "tie", "arms_up"],
       ["neutral", "polite", "proud", "worried", "surprised", "sad", "flustered"],
       "stand", 0.85, 0, 170, (150, 1.05))
+sheet("dad", dad, ["stand", "walk", "stretch", "phone", "sit"],
+      ["neutral", "content", "happy", "sleepy"],
+      "stand", 0.9, 0, 240, (200, 1.0))

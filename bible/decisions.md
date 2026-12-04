@@ -62,3 +62,9 @@
 - **Inside the 5th floor is shown** (beat 7), but only one room: warm cream walls, pale floor, a huge late-afternoon window, empty desks. Its people stay unseen; only Fen appears. Different times on different floors are never explained.
 - **Fen's drizzle + 5th-floor sun = a rainbow** (`props.rainbow`, fade=True for a paler arc). Medium's flagship initiative depends on Fen being stressed. Fen says their mood aloud once, as the punchline; the gauge stays unspoken otherwise.
 - **Margo sits out an episode** for the first time, so the strip can be plain funny and outward.
+
+## 0021 (2026-12-04)
+- **The 1,440 minutes count from waking.** Minute 1 is 6:59 AM (just before his 7:00 alarm), so the evening call is minute 881 and the last 558 minutes are sleep (hover). The day is a waking-to-waking day, which is how the requester meant it.
+- **The dad is drawn** (`art/characters/dad.py`): a sage-jumpered ordinary man, side-on and simple. He's never drawn above scale ~1.15 and never in face close-up. No name.
+- **First episode with no Department character on-page.** Captions give the minute numbers plainly, so they read as both a timestamp and a case number.
+- **The ending is the world rule**: the perfect Small miracle is one nobody notices ("Oh, nothing special. Good, though.").

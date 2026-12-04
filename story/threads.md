@@ -67,3 +67,7 @@
 - **The 86,400 seconds (0020 hover):** Margo has started on the seconds "in case". Don't show it on-page unless it pays off big.
 - **"Wrong requester." (0020):** Margo gently reminds Pip whose day it is. Don't reuse the phrase.
 - **Structure note (0020):** talky, desk-bound, joyful, Margo-led. 0018-0020 were all office/desks except 0019. 0021 (beat 9) should leave the office: the city, the dad's day (street_bg, bus, rain; never his face in close-up). A wordless or near-wordless strip would suit it.
+- **Case 4790's day (0021): HAPPENED.** The dad's day ran from 6:59 AM; he called it "nothing special. Good, though." The case is not yet shown CLOSED: a FORM 1 with STAMPED ticked (all 1,440) can be a quiet button in beat 10/11, maybe with a Hollis note ("Please explain. -H."?). Never bring the dad back on-page lightly; if ever, again with no face close-up.
+- **The requester's call (0021):** the evening phone call was the requester's own act, not a stamped minute (minute 881 is just the minute it happened). Don't spell this out.
+- **"Nothing special." (0021):** the perfect result is unnoticed. Margo or Pip could hear of it (they can't: they never learn outcomes?). Open question: does the Department ever see results? Leave it.
+- **Structure note (0021):** no Department, near-wordless, captions only. The retro's "one strip with no desk at all" is spent. 0022 (beat 10, Fen and Margo's Form exchange) returns to the building; let Fen get the last line (retro-0020), and avoid Margo's dry closer without looking up.

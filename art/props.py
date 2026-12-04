@@ -641,3 +641,153 @@ def minute_form(n=1, font="Comic Neue", size=15):
     out += rect(-30, -24, 12, 12, fill="#fff", sw=2.2)
     out += line(-14, -18, 20, -18, w=2.2)
     return out
+
+
+# ---- Ep 0021: the dad's day (outside the Department) --------------------------------- #
+BEDROOM_WALL = "#f6dcc6"
+HOME_WALL = "#f1dfb4"
+HOME_FLOOR = "#c9a77e"
+ROAD = "#7d8392"
+DAY_SKY = "#cfdbe6"
+GO_GREEN = "#2fd06a"
+
+
+def dawn_window(w=150, h=170):
+    """Window onto a dawn sky (sky_bg clipped), with a cross frame. origin top-left."""
+    cid = f"dawnclip{w}x{h}"
+    out = f'<defs><clipPath id="{cid}"><rect x="0" y="0" width="{w}" height="{h}"/></clipPath></defs>'
+    out += f'<g clip-path="url(#{cid})">{sky_bg(w, h, horizon_y=h * 0.95, sun_x=w * 0.62)}</g>'
+    out += rect(0, 0, w, h, fill="none", sw=6) + line(w / 2, 0, w / 2, h, w=4) + line(0, h / 2, w, h / 2, w=4)
+    out += rect(-10, h, w + 20, 10, fill=PAPER, sw=3.5)
+    return out
+
+
+def home_bg(w, h, floor_y=None, wall=HOME_WALL):
+    """A small home interior: plain warm wall, skirting, wooden floor. Full panel."""
+    fy = floor_y if floor_y is not None else h * 0.78
+    out = f'<rect x="0" y="0" width="{w}" height="{h}" fill="{wall}"/>'
+    out += f'<rect x="0" y="{fy}" width="{w}" height="{h - fy}" fill="{HOME_FLOOR}"/>'
+    out += rect(-4, fy - 12, w + 8, 12, fill=PAPER, sw=3)
+    for i in range(1, 5):
+        out += line(0, fy + i * (h - fy) / 4.5, w, fy + i * (h - fy) / 4.5, w=2, c="#a98a63")
+    return out
+
+
+def bed(w=260, front=False):
+    """Single bed, headboard on the LEFT. origin: floor, centre. Mattress top at y=-74.
+    front=False draws headboard, frame and pillow (put the sleeper on top);
+    front=True draws the blanket and front rail over the sleeper's legs."""
+    x0 = -w / 2
+    if not front:
+        out = rect(x0 - 6, -150, 22, 150, fill=WOOD, sw=4, r=4)
+        out += rect(x0, -74, w, 50, fill=PAPER, sw=4, r=6)
+        out += path(f"M{x0 + 18},-74 Q{x0 + 22},-104 {x0 + 64},-98 Q{x0 + 80},-90 {x0 + 76},-74 Z", fill="#ffffff", w=3.5)
+        return out
+    out = path(f"M{x0 + 60},-66 Q{x0 + w * 0.6},-82 {x0 + w + 6},-70 L{x0 + w + 6},-14 L{x0 + 52},-14 Z", fill=LAVENDER, w=4)
+    out += path(f"M{x0 + 80},-40 Q{x0 + w * 0.6},-50 {x0 + w - 8},-42", stroke="#cdbff0", w=3)
+    out += rect(x0, -26, w + 8, 18, fill=WOOD, sw=4, r=3)
+    out += line(x0 + 10, -8, x0 + 10, 0, w=6) + line(x0 + w - 4, -8, x0 + w - 4, 0, w=6)
+    return out
+
+
+def nightstand():
+    """origin: floor, centre. ~74 wide, top at y=-86."""
+    return (rect(-37, -86, 74, 78, fill=WOOD, sw=4, r=3) + line(-30, -50, 30, -50, w=3)
+            + circle(0, -66, 3.5, fill=MUSTARD, w=2.5) + line(-30, -8, -30, 0, w=5) + line(30, -8, 30, 0, w=5))
+
+
+def alarm_clock(text="6:59", font="Comic Neue", size=30):
+    """Bedside digital clock with big digits. origin: bottom-centre; ~96x56."""
+    out = path("M-48,0 L-44,-56 L44,-56 L48,0 Z", fill=INK, w=4)
+    out += rect(-36, -46, 72, 36, fill="#1b2a1f", sw=2.5, r=3)
+    out += (f'<text x="0" y="-17" text-anchor="middle" font-family="{font}, sans-serif" font-weight="700" '
+            f'font-size="{size}" fill="{GO_GREEN}">{text}</text>')
+    return out
+
+
+def day_road_bg(w, h, far_kerb=None, near_kerb=None):
+    """Overcast morning road, side-on: pale sky, a muted far skyline, far pavement, road with lane dashes,
+    near pavement. Full panel. far_kerb/near_kerb are the y of the road's far and near edges."""
+    fk = far_kerb if far_kerb is not None else h * 0.58
+    nk = near_kerb if near_kerb is not None else h * 0.88
+    out = f'<rect x="0" y="0" width="{w}" height="{h}" fill="{DAY_SKY}"/>'
+    x, i = 0, 0
+    hs = [70, 110, 85, 130, 95, 60, 120, 80]
+    while x < w:
+        bh = hs[i % 8]; bw = 58 + (i * 17) % 30
+        out += f'<rect x="{x}" y="{fk - 22 - bh}" width="{bw}" height="{bh + 30}" fill="#aab6c4" stroke="{INK}" stroke-width="2.5"/>'
+        x += bw - 2; i += 1
+    out += f'<rect x="0" y="{fk - 22}" width="{w}" height="22" fill="#b8b2a8"/>' + line(0, fk - 22, w, fk - 22, w=3)
+    out += f'<rect x="0" y="{fk}" width="{w}" height="{nk - fk}" fill="{ROAD}"/>' + line(0, fk, w, fk, w=3.5)
+    mid = (fk + nk) / 2
+    for k in range(0, int(w) + 60, 90):
+        out += line(k, mid, k + 46, mid, w=6, c="#f3efe2", cap="butt")
+    out += f'<rect x="0" y="{nk}" width="{w}" height="{h - nk}" fill="#b8b2a8"/>' + line(0, nk, w, nk, w=3.5)
+    return out
+
+
+def traffic_light(on="green", pole=170):
+    """Traffic light on a pole. origin: base of the pole. Housing ~44x110 above the pole; only the lit lamp has colour."""
+    cols = {"red": "#e0443a", "amber": "#f0a92e", "green": GO_GREEN}
+    top = -pole
+    out = line(0, 0, 0, top, w=9) + line(0, 0, 0, top, w=4, c="#5b6170")
+    out += rect(-22, top - 110, 44, 112, fill="#3a3f52", sw=4, r=8)
+    for j, name in enumerate(("red", "amber", "green")):
+        cy = top - 88 + j * 34
+        lit = name == on
+        if lit:
+            out += circle(0, cy, 22, fill=cols[name], stroke="none", w=0).replace("<circle", '<circle opacity="0.35"')
+        out += circle(0, cy, 12, fill=cols[name] if lit else "#59606f", w=3)
+    return out
+
+
+def car(driver="", color="#5f8fb0"):
+    """Small hatchback, side view, facing right. origin: bottom-centre of the wheels; ~220x100.
+    driver: SVG fragment placed in the front window (origin = seat point; use dad.draw('sit') at scale ~0.5)."""
+    body = path("M-108,-20 L-108,-52 Q-104,-62 -86,-64 L-60,-96 Q-52,-104 -36,-104 L36,-104 Q50,-104 60,-90 L78,-64 "
+                "Q104,-60 110,-46 L110,-20 Z", fill=color, w=4)
+    glass = path("M-50,-64 L-30,-92 L-2,-92 L-2,-64 Z", fill="#d9ecf2", w=3) + path("M6,-64 L6,-92 L34,-92 Q44,-92 52,-82 L64,-64 Z", fill="#d9ecf2", w=3)
+    cid = "carglass"
+    clip = (f'<defs><clipPath id="{cid}"><path d="M6,-64 L6,-92 L34,-92 Q44,-92 52,-82 L64,-64 Z"/></clipPath></defs>')
+    drv = f'<g clip-path="url(#{cid})"><g transform="translate(30,-20)">{driver}</g></g>' if driver else ""
+    out = body + glass + clip + drv + path("M6,-64 L6,-92 L34,-92 Q44,-92 52,-82 L64,-64 Z", w=3)
+    out += line(-2, -64, -2, -24, w=2.5) + line(8, -50, 22, -50, w=3)
+    out += circle(102, -48, 5, fill=FLAME_CORE, w=2.5) + rect(-110, -40, 10, 10, fill=RUST, sw=2.5)
+    for x in (-66, 66):
+        out += circle(x, -18, 18, fill=INK, w=4) + circle(x, -18, 7, fill="#9aa0a6", w=2.5)
+    return out
+
+
+def armchair(color=RUST):
+    """Armchair seen from the front-side. origin: floor, centre; ~150 wide, ~140 tall."""
+    return (rect(-62, -140, 124, 90, fill=color, sw=4, r=18)
+            + rect(-76, -86, 30, 70, fill=color, sw=4, r=10) + rect(46, -86, 30, 70, fill=color, sw=4, r=10)
+            + rect(-50, -66, 100, 46, fill="#d97a62", sw=4, r=8)
+            + line(-60, -16, -60, 0, w=6) + line(60, -16, 60, 0, w=6))
+
+
+def floor_lamp(on=True):
+    """Floor lamp with a drum shade. origin: base centre; ~210 tall. on=True adds a soft glow."""
+    out = ""
+    if on:
+        out += f'<ellipse cx="0" cy="-176" rx="90" ry="70" fill="{FLAME_CORE}" opacity="0.35"/>'
+    out += ellipse(0, -4, 26, 7, fill=INK, w=3) + line(0, -4, 0, -170, w=5)
+    out += path("M-34,-160 L-24,-206 L24,-206 L34,-160 Z", fill="#fff1c4" if on else PAPER, w=4)
+    return out
+
+
+def side_table():
+    """Small round side table. origin: floor centre; top at y=-90, ~80 wide."""
+    return (ellipse(0, -90, 42, 9, fill=WOOD, w=4) + line(0, -84, 0, -8, w=6)
+            + path("M-24,0 L0,-12 L24,0", w=5))
+
+
+def phone(lit=True, buzz=False):
+    """Mobile phone lying flat-ish (seen from the front, upright). origin: bottom-centre; ~30x50.
+    lit=True shows a bright screen; buzz=True adds vibration marks either side."""
+    out = rect(-15, -52, 30, 52, fill="#3a3f52", sw=3.5, r=5)
+    out += rect(-10, -46, 20, 36, fill="#bff0ff" if lit else "#59606f", sw=2, r=2)
+    if buzz:
+        for s in (-1, 1):
+            out += path(f"M{s * 22},-40 Q{s * 28},-34 {s * 22},-28 M{s * 30},-46 Q{s * 38},-34 {s * 30},-22", w=3)
+    return out
