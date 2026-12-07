@@ -791,3 +791,56 @@ def phone(lit=True, buzz=False):
         for s in (-1, 1):
             out += path(f"M{s * 22},-40 Q{s * 28},-34 {s * 22},-28 M{s * 30},-46 Q{s * 38},-34 {s * 30},-22", w=3)
     return out
+
+
+# --------------------------------------------------------------------------- #
+# Ep 0022 (Form 31, triplicate)
+# --------------------------------------------------------------------------- #
+CARBON_YELLOW = "#fbe98c"
+CARBON_PINK = "#f7c6d4"
+
+
+def carbon_sheet(color="#ffffff", w=70, h=90):
+    """One small held copy of a form: header band in WALL_DARK, a few grey field lines.
+    origin: bottom-centre. color = white / CARBON_YELLOW / CARBON_PINK."""
+    out = rect(-w / 2, -h, w, h, fill=color, sw=3.5, r=2)
+    out += rect(-w / 2, -h, w, 16, fill=WALL_DARK, sw=3.5, r=2)
+    for i in range(4):
+        y = -h + 32 + i * 14
+        out += line(-w / 2 + 9, y, w / 2 - 9 - (i % 2) * 14, y, w=2, c="#9aa0a6")
+    return out
+
+
+def carbon_fan(spread=14, w=70, h=90, pink=True):
+    """White, yellow and pink copies of the same form fanned slightly (pink at the back, white in front).
+    pink=False leaves only white and yellow (the pink has been torn off). origin: bottom-centre of the white sheet."""
+    out = ""
+    cols = (CARBON_PINK, CARBON_YELLOW, "#ffffff") if pink else (CARBON_YELLOW, "#ffffff")
+    for i, c in enumerate(cols):
+        k = len(cols) - 1 - i
+        out += (f'<g transform="translate({-k * spread * 0.6:.1f},{-k * 4}) rotate({-k * 7})">'
+                f'{carbon_sheet(c, w, h)}</g>')
+    return out
+
+
+def retraction_form(font="Comic Neue", signature="M. Vo", ink="#1d3a7a"):
+    """Close-up of FORM 31 · RETRACTION OF REFUSAL lying on the desk, with yellow and pink copies peeking
+    beneath (offset down-right). origin: top-left of the white copy; ~400x280 including the copies.
+    'EXCEEDS SMALL' is struck through in rust; the signature line carries blue handwriting (signature)."""
+    t = lambda x, y, txt, size=18, weight="bold", fill=INK, extra="": (
+        f'<text x="{x}" y="{y}" font-family="{font}" font-weight="{weight}" font-size="{size}" fill="{fill}"{extra}>{txt}</text>')
+    out = rect(20, 20, 380, 260, fill=CARBON_PINK, sw=4, r=2)
+    out += rect(10, 10, 380, 260, fill=CARBON_YELLOW, sw=4, r=2)
+    out += rect(0, 0, 380, 260, fill="#ffffff", sw=4, r=2)
+    out += rect(0, 0, 380, 44, fill=WALL_DARK, sw=4, r=2)
+    out += t(16, 30, "FORM 31 · RETRACTION OF REFUSAL", 19, "bold", "#ffffff")
+    out += t(18, 80, "Case no.", 16, "bold", "#6b6f75") + t(96, 82, "4790", 24, "bold", INK)
+    out += t(18, 124, "Refused as:", 16, "bold", "#6b6f75")
+    out += t(122, 126, "EXCEEDS SMALL", 24, "bold", INK)
+    out += line(116, 117, 312, 113, w=5, c=RUST)
+    out += t(18, 168, "Revised:", 16, "bold", "#6b6f75") + t(100, 170, "1,440 x SMALL", 22, "bold", INK)
+    out += line(18, 236, 362, 236, w=2.5, c="#9aa0a6")
+    out += t(18, 228, "Signed (Small):", 15, "bold", "#6b6f75")
+    if signature:
+        out += t(150, 228, signature, 34, "bold", ink, ' transform="rotate(-4 150 228)"')
+    return out

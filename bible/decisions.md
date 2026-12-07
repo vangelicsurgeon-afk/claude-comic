@@ -68,3 +68,9 @@
 - **The dad is drawn** (`art/characters/dad.py`): a sage-jumpered ordinary man, side-on and simple. He's never drawn above scale ~1.15 and never in face close-up. No name.
 - **First episode with no Department character on-page.** Captions give the minute numbers plainly, so they read as both a timestamp and a case number.
 - **The ending is the world rule**: the perfect Small miracle is one nobody notices ("Oh, nothing special. Good, though.").
+
+## 0022 (2026-12-07)
+- **Medium needs Small's signature to retract a refusal (FORM 31).** That's the beat-10 form exchange: respect between floors done as paperwork, with Fen's spin ("scope") as the admission.
+- **Case 4790 closes in the hover, not on-page.** The strip is about the two floors; the closure is a quiet footnote.
+- **Forms are triplicate: white, yellow, pink.** Pink is the copy Margo keeps (0003); now the 5th floor orders pink too.
+- **Reverse angle in p4 again for balloon order** (Pip's desk left, Margo's desk, visitor right).

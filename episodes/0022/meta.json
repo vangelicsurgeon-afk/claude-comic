@@ -1,0 +1,20 @@
+{
+  "number": 22,
+  "title": "Ordering Pink",
+  "date": "2026-12-07",
+  "status": "published",
+  "alt": "Four panels in the Department office. Panel 1: Fen, a grey raincloud in a teal tie, floats in past the brass tube station holding out three fanned copies of a form, white, yellow and pink. Margo stands behind her desk and Pip peeks over their small desk, surprised. Fen says: Official visit. Medium needs a signature from Small. Pip: Upstairs needs us? Panel 2: Fen, drizzling a little and looking worried, holds a form out across Margo's desk. Fen: Case 4790. We refused it on scope. Revised scope: fourteen hundred and forty small. Panel 3: Close-up of the form on the wooden desk: FORM 31, Retraction of Refusal. Case no. 4790. Refused as: EXCEEDS SMALL, struck through in red. Revised: 1,440 x SMALL. A pen is mid-signature in blue ink: M. Vo. Yellow and pink copies peek out underneath. Margo, off-panel: Three copies? Fen, off-panel: We'd never insult you with one. Panel 4: Margo holds up the pink copy and smiles; Pip beams at their desk. Margo: I keep the pink. Fen, holding just the white and yellow copies, hand at their tie, looks up at the pink sheet: Noted. Upstairs is ordering pink. At scale.",
+  "hover": "Case 4790 closed that afternoon. Box one: STAMPED.",
+  "transcript": [
+    "Panel 1 – FEN: Official visit. Medium needs a signature from Small.",
+    "Panel 1 – PIP: Upstairs needs us?",
+    "Panel 2 – FEN: Case 4790. We refused it on scope.",
+    "Panel 2 – FEN: Revised scope: fourteen hundred and forty small.",
+    "Panel 3 – (Form 31, Retraction of Refusal. Case no. 4790. Refused as: EXCEEDS SMALL, struck through. Revised: 1,440 x SMALL. Signed (Small): M. Vo...)",
+    "Panel 3 – MARGO (off): Three copies?",
+    "Panel 3 – FEN (off): We'd never insult you with one.",
+    "Panel 4 – MARGO: I keep the pink.",
+    "Panel 4 – FEN: Noted. Upstairs is ordering pink. At scale."
+  ],
+  "note": "Case 4790 started as a refusal in episode 7. It took fifteen episodes and one cross-floor form to take the refusal back."
+}

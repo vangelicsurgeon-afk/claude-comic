@@ -30,3 +30,4 @@ Newly assigned to Margo. Exact age: "since Thursday."
 - Discovered (0018): no longer startles at the tube; when Case 4790 came back their flame stayed lit. Keeps the returned case in their own drawer (its first contents) rather than sending it back. Reads requests aloud.
 - Discovered (0019): went up to the 5th floor alone and found a loophole in Form 12 ("It's open. So this isn't knocking."). Asks the plain question that punctures Fen's spin ("Where is everyone?", "How long?"), and spots the rainbow first: the strip's one exclamation mark.
 - (0020) Loves bulk paperwork when every sheet is a good thing happening: "Margo, this is the best day of my life!" Reads cases aloud fast and gleefully.
+- (0022) Watched from their desk: "Upstairs needs us?" Happy, flame up, one line, no exclamation.
