@@ -1,8 +1,8 @@
 """Margo Voss, senior caseworker. Origin at the feet, ~235 units tall, drawn facing right.
 
 draw(pose, expression, facing) -> SVG fragment string.
-poses: stand, point, shrug, hold, arms_up, touch (right hand at the top button), offer (right arm out at chest height), write (both hands at desk height in front), cup (right hand at chest height in front, to hold a mug: add props.mug at hand + (6, 14)), show (right hand raised beside the head to hold up a sheet, e.g. props.minute_form at hand + (0, 8)), (for desk scenes, stand her behind props.desk)
-expressions: neutral, deadpan, happy, worried, surprised, smug, annoyed
+poses: stand, point, shrug, hold, arms_up, touch (right hand at the top button), offer (right arm out at chest height), write (both hands at desk height in front), cup (right hand at chest height in front, to hold a mug: add props.mug at hand + (6, 14)), show (right hand raised beside the head to hold up a sheet, e.g. props.minute_form at hand + (0, 8)), carry (both hands in front at chest height ~(10,-104) and (74,-104), to carry props.form_tower centred at x~42 with its base near y=-96; draw hand circles on top), (for desk scenes, stand her behind props.desk)
+expressions: neutral, deadpan, happy, soft (closed-mouth small smile), worried, surprised, smug, annoyed
 look: side (default, toward facing), front, up, down. pearl=True draws the mismatched pearly top button (0008).
 """
 from ..palette import *
@@ -21,6 +21,7 @@ POSES = {  # hand targets (L, R) and elbow bend offsets
     "write":   {"L": (24, -112), "R": (62, -114)},
     "cup":     {"L": (-34, -94), "R": (34, -122)},
     "show":    {"L": (-34, -94), "R": (64, -170)},
+    "carry":   {"L": (10, -104), "R": (74, -104)},
 }
 
 
@@ -60,6 +61,7 @@ def _face(expression, look="side"):
         "worried":  dict(o=1.0, b=((-20, -16, -6, -24), (6, -24, 20, -16)), m="M-9,21 Q0,12 9,21"),
         "surprised":dict(o=1.0, b=((-20, -34, -6, -38), (6, -38, 20, -34)), m=None),
         "smug":     dict(o=0.6, b=((-20, -20, -6, -22), (6, -26, 20, -22)), m="M-9,18 Q4,22 11,13"),
+        "soft":     dict(o=0.8, b=((-20, -20, -6, -24), (6, -24, 20, -20)), m="M-9,16 Q0,25 9,16"),
         "annoyed":  dict(o=0.7, b=((-20, -22, -6, -16), (6, -16, 20, -22)), m="M-8,20 Q0,16 8,20"),
     }[expression]
     o = E["o"]

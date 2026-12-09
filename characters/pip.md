@@ -31,3 +31,4 @@ Newly assigned to Margo. Exact age: "since Thursday."
 - Discovered (0019): went up to the 5th floor alone and found a loophole in Form 12 ("It's open. So this isn't knocking."). Asks the plain question that punctures Fen's spin ("Where is everyone?", "How long?"), and spots the rainbow first: the strip's one exclamation mark.
 - (0020) Loves bulk paperwork when every sheet is a good thing happening: "Margo, this is the best day of my life!" Reads cases aloud fast and gleefully.
 - (0022) Watched from their desk: "Upstairs needs us?" Happy, flame up, one line, no exclamation.
+- (0023) Filed a Form 9 (Request for Recess) for Margo unasked and sent it up the tube themselves for a senior's approval, calmly. Answered Margo's "Is it in triplicate?" with her own old line: "Obviously. Pink copy's mine." Keeps a pink copy now. Counted Margo's recess (eleven minutes).

@@ -74,3 +74,9 @@
 - **Case 4790 closes in the hover, not on-page.** The strip is about the two floors; the closure is a quiet footnote.
 - **Forms are triplicate: white, yellow, pink.** Pink is the copy Margo keeps (0003); now the 5th floor orders pink too.
 - **Reverse angle in p4 again for balloon order** (Pip's desk left, Margo's desk, visitor right).
+
+## 0023 (2026-12-09)
+- **Beat 11 mirrors 0007 with the roles swapped**: Margo asks "Is it in triplicate?", Pip answers "Obviously. Pink copy's mine." A one-time echo; don't reuse.
+- **Margo's senior is upstairs.** A Form 9 needs a senior's approval, so Pip sends it by tube and Hollis approves it in seconds ("Approved: H." with a rust APPROVED stamp). Hollis still never appears.
+- **Form 9 has a mustard header** (props.form9_sheet / recess_form), so it reads apart from the teal-headed FORM 1 / minute / FORM 31 forms.
+- **Margo gets a closed-mouth smile (`soft`)** for quiet warmth; `happy` stays the open grin.

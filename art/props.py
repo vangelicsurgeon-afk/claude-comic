@@ -844,3 +844,47 @@ def retraction_form(font="Comic Neue", signature="M. Vo", ink="#1d3a7a"):
     if signature:
         out += t(150, 228, signature, 34, "bold", ink, ' transform="rotate(-4 150 228)"')
     return out
+
+
+# ---- Ep 0023: Pip's Form 9 for Margo ------------------------------------------------ #
+def tower_band(label="SECONDS", font="Comic Neue", w=78, size=14):
+    """Kraft paper band with a printed label, wrapped round a form_tower. origin: centre of the band (~w x 22)."""
+    return (rect(-w / 2, -11, w, 22, fill="#d9b98a", sw=3, r=2)
+            + f'<text x="0" y="5" text-anchor="middle" font-family="{font}" font-weight="bold" '
+              f'font-size="{size}" fill="{INK}">{label}</text>')
+
+
+def form9_sheet(color="#ffffff", w=70, h=90, font="Comic Neue"):
+    """A held FORM 9 copy: like carbon_sheet but with a big '9' in a mustard header so it reads apart
+    from the teal-headed minute/seconds forms. origin: bottom-centre."""
+    out = rect(-w / 2, -h, w, h, fill=color, sw=3.5, r=2)
+    out += rect(-w / 2, -h, w, 26, fill=MUSTARD, sw=3.5, r=2)
+    out += (f'<text x="0" y="{-h + 21}" text-anchor="middle" font-family="{font}" font-weight="bold" '
+            f'font-size="22" fill="{INK}">9</text>')
+    for i in range(3):
+        y = -h + 42 + i * 14
+        out += line(-w / 2 + 9, y, w / 2 - 9 - (i % 2) * 14, y, w=2, c="#9aa0a6")
+    return out
+
+
+def recess_form(font="Comic Neue", employee="Margo Voss", duration="as long as needed",
+                approved="H.", stamped=True, ink="#1d3a7a"):
+    """Close-up of FORM 9 · REQUEST FOR RECESS (mustard header). origin: top-left; 380x260.
+    Handwritten fields in blue; a rotated rust APPROVED stamp impression beside a typed approver."""
+    t = lambda x, y, txt, size=18, weight="bold", fill=INK, extra="": (
+        f'<text x="{x}" y="{y}" font-family="{font}" font-weight="{weight}" font-size="{size}" fill="{fill}"{extra}>{txt}</text>')
+    out = rect(0, 0, 380, 260, fill="#ffffff", sw=4, r=2)
+    out += rect(0, 0, 380, 44, fill=MUSTARD, sw=4, r=2)
+    out += t(16, 30, "FORM 9 · REQUEST FOR RECESS", 20, "bold", INK)
+    out += t(18, 88, "Employee:", 16, "bold", "#6b6f75") + line(104, 94, 362, 94, w=2.5, c="#9aa0a6")
+    out += t(110, 86, employee, 28, "bold", ink, ' transform="rotate(-2 110 86)"')
+    out += t(18, 148, "Duration:", 16, "bold", "#6b6f75") + line(104, 154, 362, 154, w=2.5, c="#9aa0a6")
+    out += t(108, 146, duration, 26, "bold", ink, ' transform="rotate(-2 108 146)"')
+    out += line(18, 186, 362, 186, w=1.5, c="#c9cdd2")
+    out += t(18, 232, "Approved:", 17, "bold", "#6b6f75") + t(108, 234, approved, 26, "bold", INK)
+    if stamped:
+        out += (f'<g transform="translate(262,222) rotate(-9)" opacity="0.9">'
+                + rect(-80, -24, 160, 46, fill="none", stroke=RUST, sw=4.5, r=4)
+                + f'<text x="0" y="12" text-anchor="middle" font-family="{font}" font-weight="bold" '
+                  f'font-size="30" fill="{RUST}">APPROVED</text></g>')
+    return out
