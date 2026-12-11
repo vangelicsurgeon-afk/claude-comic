@@ -34,8 +34,10 @@ Margo's floor actually notices people. They. BUILT in 2026-11-23's run: characte
 9. [x] (0021 Nothing Special) The split case, done (leave the office; near-wordless; the minutes from 0020 happen): one quiet panel of the requester's ordinary lucky day, made of tiny luck.
 10. [x] (0022 Ordering Pink) Fen and Margo: a Form exchange (Medium needs Small's sign-off for once). Respect, in triplicate.
 11. [x] (0023 Pink Copy's Mine) Pip fills in a Form 9 (Request for Recess) for Margo, pink copy kept by Pip.
-12. [ ] (NEXT, finale) Margo climbs one flight of stairs. We see the door open, not what's behind it.
+12. [x] (0024 12-C) Margo climbs one flight of stairs. We see the door open, not what's behind it.
 
 Running items to rotate in: the tube and FWUMP, the button tin, the roof at sunrise
 (once at most), Margo's mug, Hollis notes ("Please ___. -H."), Pip's one exclamation
 mark, Pip now counting durations like Margo.
+
+**Season 2 complete (0024).** Next: story/season-03.md.

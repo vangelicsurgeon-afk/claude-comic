@@ -80,3 +80,10 @@
 - **Margo's senior is upstairs.** A Form 9 needs a senior's approval, so Pip sends it by tube and Hollis approves it in seconds ("Approved: H." with a rust APPROVED stamp). Hollis still never appears.
 - **Form 9 has a mustard header** (props.form9_sheet / recess_form), so it reads apart from the teal-headed FORM 1 / minute / FORM 31 forms.
 - **Margo gets a closed-mouth smile (`soft`)** for quiet warmth; `happy` stays the open grin.
+
+## 0024 (2026-12-11)
+- **Season 2 ends with a knock, not a loophole.** Margo removes the doorstop and knocks because she does things properly; the door opening is the payoff. Behind it is flat light only, forever.
+- **One-off finale layout:** three narrow panels over one wide panel (1000 x 860). Like 0011's 2+2+1, a deliberate exception; 2x2 stays the default.
+- **The 4th-floor landing has a painted teal "4"**, matching the "5".
+- **Light from upstairs is a flat #ffe7b0 wedge at ~0.5 opacity** (props.light_spill), the one allowed tint for light.
+- **Season 3 is "Downstairs"** (see story/season-03.md): the floors below the 4th, starting with the 3rd floor, Close Calls.

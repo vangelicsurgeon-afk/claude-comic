@@ -479,12 +479,19 @@ def stairwell_bg(w, h, x_top, y_top, run=56, rise=26):
     return out
 
 
-def door_5(number="5", font="Comic Neue", ajar=False, tag=False):
+def door_5(number="5", font="Comic Neue", ajar=False, tag=False, open_=False):
     """Plain stairwell fire door with a big painted floor number on the wall to its LEFT.
     origin: bottom-centre of the door; door ~100x190, number ~70 tall centred at x=-110.
     ajar=True: the door swings inward a little on its LEFT hinge, a warm late-afternoon light
     shows in the gap on the right, and a rust rubber doorstop is wedged under it."""
     out = rect(-58, -198, 116, 198, fill="#8d9aa3", sw=4)  # frame
+    if open_:  # ep 0024: swung wide inward on its LEFT hinge; the doorway is all flat light, nothing behind it shown
+        out += rect(-50, -190, 100, 190, fill=DOOR_LIGHT, sw=4)
+        out += path("M-50,0 L-50,-190 L-32,-180 L-32,-8 Z", fill="#6f8a80", w=4)  # door slab, edge-on
+        out += line(-41, -100, -41, -92, w=3, c="#c9c3cf")
+        out += (f'<text x="-118" y="-96" text-anchor="middle" font-family="{font}" font-weight="700" '
+                f'font-size="96" fill="{WALL_DARK}">{number}</text>')
+        return out
     if ajar:
         out += rect(-50, -190, 100, 190, fill="#ffd98a", sw=4)  # light beyond
         out += path("M-50,0 L-50,-190 L-12,-184 L-12,-5 Z", fill="#6f8a80", w=4)  # door, foreshortened
@@ -507,6 +514,38 @@ def door_5(number="5", font="Comic Neue", ajar=False, tag=False):
     out += (f'<text x="-118" y="-96" text-anchor="middle" font-family="{font}" font-weight="700" '
             f'font-size="96" fill="{WALL_DARK}">{number}</text>')
     return out
+
+
+DOOR_LIGHT = "#ffe7b0"
+
+
+def doorstop(tag=True):
+    """Fen's loose rust rubber doorstop (0017/0019), out from under the door (ep 0024).
+    origin: bottom-centre of the wedge lying on the floor; ~70x28. With tag=True Fen's cream tag hangs off it
+    on a string to the right."""
+    out = path("M-35,0 L35,0 L-35,-28 Z", fill=RUST, w=3.5)
+    if tag:
+        out += path("M-12,-14 Q8,-4 22,6", w=2)
+        out += (f'<g transform="translate(20,0) rotate(-6)">' + rect(0, 0, 40, 20, fill="#fffdf4", sw=2.5, r=2)
+                + circle(5, 10, 2, fill=PAPER, w=1.5) + line(12, 8, 34, 8, w=1.8) + line(12, 14, 28, 14, w=1.8) + "</g>")
+    return out
+
+
+def held_doorstop(tag=True):
+    """The doorstop held point-down by its thick end (origin at the grip); the tag dangles below."""
+    out = path("M-14,0 L14,0 L0,62 Z", fill=RUST, w=3.5)
+    if tag:
+        out += path("M6,20 Q20,40 16,64", w=2)
+        out += (f'<g transform="translate(2,62) rotate(8)">' + rect(0, 0, 40, 20, fill="#fffdf4", sw=2.5, r=2)
+                + circle(5, 10, 2, fill=PAPER, w=1.5) + line(12, 8, 34, 8, w=1.8) + line(12, 14, 28, 14, w=1.8) + "</g>")
+    return out
+
+
+def light_spill(points, opacity=0.55):
+    """A flat wedge of warm doorway light (ep 0024). points: list of (x, y) in panel coords. The one
+    sanctioned opacity tint for light, drawn after the background and before characters."""
+    d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in points) + " Z"
+    return f'<path d="{d}" fill="{DOOR_LIGHT}" opacity="{opacity}"/>'
 
 
 def puddle(drops=3):

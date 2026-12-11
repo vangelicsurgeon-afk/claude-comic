@@ -32,3 +32,4 @@ Newly assigned to Margo. Exact age: "since Thursday."
 - (0020) Loves bulk paperwork when every sheet is a good thing happening: "Margo, this is the best day of my life!" Reads cases aloud fast and gleefully.
 - (0022) Watched from their desk: "Upstairs needs us?" Happy, flame up, one line, no exclamation.
 - (0023) Filed a Form 9 (Request for Recess) for Margo unasked and sent it up the tube themselves for a senior's approval, calmly. Answered Margo's "Is it in triplicate?" with her own old line: "Obviously. Pink copy's mine." Keeps a pink copy now. Counted Margo's recess (eleven minutes).
+- (0024) Asked "Want me to come?" and accepted "Not this time." without argument; waited at the foot of the stairs on the 4th-floor landing. Named the moment in Margo's own language, whispered: "...12-C." Flame tall in the light.
